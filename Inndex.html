@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boda de Maritza &amp; Noe</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Boda de Maritza &amp; Noe — 28 de diciembre de 2027" />
+  <meta property="og:description" content="¡Nos casamos! Acompáñanos en Atempa, Calnali, Hidalgo. Confirma tu asistencia." />
+  <!-- Cambia TU-USUARIO y TU-REPO por los de tu GitHub Pages -->
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/foto_novios.jpg" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: rgba(250, 246, 240, 0.92);
+      --gold: #b89758;
+      --gold-light: #e2cfa4;
+      --terracotta: #8c5a46;
+      --text-dark: #3a332c;
+      --text-muted: #5f554b;
+      --floral-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23b89758' stroke-opacity='0.22' stroke-width='1.2'%3E%3Ccircle cx='55' cy='55' r='22'/%3E%3Ccircle cx='55' cy='55' r='9'/%3E%3Cpath d='M55 20 C68 35 68 75 55 90 M20 55 C35 68 75 68 90 55'/%3E%3Cpath d='M135 155 Q165 120 195 155 Q165 190 135 155 Z'/%3E%3Cpath d='M150 45 C175 45 190 65 185 90'/%3E%3Cpath d='M35 165 C55 150 85 160 95 185'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #f7f1e6 0%, #eadbc5 55%, #d8c2a5 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 12px;
+    }
+
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background:
+        var(--floral-pattern),
+        linear-gradient(160deg, rgba(58, 46, 36, 0.86), rgba(36, 28, 21, 0.92));
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .envelope-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-box {
+      width: 100%;
+      max-width: 390px;
+      background: #fffdf9;
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .envelope-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px;
+      color: var(--terracotta);
+      line-height: 1.1;
+      margin: 8px 0 12px;
+    }
+
+    .envelope-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .open-btn {
+      width: 100%;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(140, 90, 70, 0.3);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background:
+        var(--floral-pattern),
+        linear-gradient(180deg, rgba(255, 253, 249, 0.95), rgba(250, 244, 234, 0.97));
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 30px 22px 34px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(28, 20, 12, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 151, 88, 0.5);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .media-hidden {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+    }
+
+    .music-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-light);
+      color: var(--terracotta);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .couple-photo-wrap {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(28, 20, 12, 0.22);
+      overflow: hidden;
+      background: #f5efe6;
+      padding: 6px;
+    }
+
+    .couple-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      line-height: 1.15;
+      color: var(--terracotta);
+      margin: 4px 0;
+      font-weight: 400;
+    }
+
+    .ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+
+    .full-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--text-dark);
+      margin: 8px 0 14px;
+      line-height: 1.4;
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 16px auto;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding: 0 10px;
+    }
+
+    .countdown-box {
+      background: var(--bg-cream);
+      border: 1px solid rgba(184, 151, 88, 0.35);
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin: 18px 0 12px;
+    }
+
+    .countdown-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .time-cell {
+      background: #fffdf9;
+      border: 1px solid rgba(184, 151, 88, 0.25);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--terracotta);
+      line-height: 1.1;
+    }
+
+    .time-unit {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0 16px;
+      text-align: center;
+    }
+
+    .detail-box {
+      background: var(--bg-cream);
+      border: 1px solid rgba(184, 151, 88, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .detail-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .detail-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .detail-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .rsvp-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 310px;
+      background: var(--terracotta);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(140, 90, 70, 0.25);
+    }
+
+    .map-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 310px;
+      background: var(--bg-cream);
+      color: var(--terracotta);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .music-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Abrir invitación">
+    <div class="envelope-box">
+      <p class="eyebrow">Invitación digital</p>
+      <div class="envelope-title">Maritza &amp; Noe</div>
+      <p class="envelope-sub">
+        28 de diciembre de 2027 • Atempa, Calnali, Hidalgo<br>
+        Toca para abrir y reproducir la música.
+      </p>
+      <button id="openInvitationBtn" class="open-btn" type="button">Abrir invitación</button>
+    </div>
+  </div>
+
+  <video id="bgMusicMedia" class="media-hidden" preload="auto" playsinline>
+    <source src="video_1.mp4" type="video/mp4" />
+    <source src="audio-respaldo.mp4" type="video/mp4" />
+  </video>
+
+  <main class="card">
+    <button id="musicChip" class="music-chip" type="button">♫ Activar música</button>
+
+    <div id="photoWrap" class="couple-photo-wrap">
+      <img
+        src="foto_novios.jpg"
+        alt="Maritza y Noe"
+        onerror="document.getElementById('photoWrap').style.display='none';"
+      />
+    </div>
+
+    <p class="eyebrow">¡Nos casamos!</p>
+
+    <h1 class="couple-names">Maritza &amp; Noe</h1>
+
+    <p class="full-names">
+      Maritza Janeth Hernandez Hilario<br>
+      y<br>
+      Noe Juarez Hernandez
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="quote">
+      “Prometimos querernos y respetarnos… pero sobre todo, prometimos hacer una gran fiesta para celebrarlo contigo. Acompáñanos a celebrar el inicio de nuestra vida juntos.”
+    </p>
+
+    <section class="countdown-box" aria-label="Cuenta regresiva">
+      <div class="countdown-label">Faltan para el gran día</div>
+      <div class="countdown-grid">
+        <div class="time-cell">
+          <div id="cd-days" class="time-num">000</div>
+          <div class="time-unit">Días</div>
+        </div>
+        <div class="time-cell">
+          <div id="cd-hours" class="time-num">00</div>
+          <div class="time-unit">Horas</div>
+        </div>
+        <div class="time-cell">
+          <div id="cd-mins" class="time-num">00</div>
+          <div class="time-unit">Min</div>
+        </div>
+        <div class="time-cell">
+          <div id="cd-secs" class="time-num">00</div>
+          <div class="time-unit">Seg</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <div class="detail-box">
+        <div class="detail-title">Fecha</div>
+        <div class="detail-text">Martes 28 de Diciembre de 2027</div>
+        <div class="detail-sub">17:00 hrs • ¡Guarda la fecha!</div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">Lugar</div>
+        <div class="detail-text">Atempa, Calnali, Hidalgo</div>
+        <div class="detail-sub">Ceremonia y recepción • Detalles por confirmar</div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">Código de vestimenta</div>
+        <div class="detail-text">Formal / Etiqueta</div>
+        <div class="detail-sub">Reservamos el blanco para la novia</div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a
+        class="rsvp-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://api.whatsapp.com/send?phone=5215546396997&text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Maritza%20y%20Noe%20el%2028%20de%20diciembre%20de%202027%20en%20Atempa%2C%20Calnali%2C%20Hidalgo%20%E2%9C%A8"
+      >
+        Confirmar asistencia por WhatsApp
+      </a>
+
+      <a
+        class="map-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.google.com/maps/search/?api=1&query=Atempa%2C+Calnali%2C+Hidalgo%2C+Mexico"
+      >
+        Ver ubicación en Google Maps
+      </a>
+    </div>
+
+    <p class="music-note">♫ Música: Hasta Mi Final (desde el seg. 5)</p>
+
+    <p class="footer-note">
+      Con todo nuestro cariño,<br>
+      Maritza &amp; Noe.
+    </p>
+  </main>
+
+  <script>
+    const weddingDate = new Date("2027-12-28T17:00:00").getTime();
+
+    function updateCountdown() {
+      const diff = weddingDate - Date.now();
+      if (diff <= 0) {
+        ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach((id, i) => {
+          document.getElementById(id).textContent = i === 0 ? "0" : "00";
+        });
+        return;
+      }
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000));
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const media = document.getElementById("bgMusicMedia");
+    const chip = document.getElementById("musicChip");
+    const overlay = document.getElementById("envelopeOverlay");
+    const openBtn = document.getElementById("openInvitationBtn");
+    const START_AT = 5;
+    let seekApplied = false;
+
+    function seekToStart(force = false) {
+      if (seekApplied && !force) return;
+      if (Number.isFinite(media.duration) && media.duration > START_AT) {
+        try {
+          media.currentTime = START_AT;
+          seekApplied = true;
+        } catch (_) {}
+      }
+    }
+
+    media.addEventListener("loadedmetadata", () => seekToStart());
+    media.addEventListener("ended", () => {
+      seekToStart(true);
+      media.play().catch(() => {});
+    });
+
+    async function enableSoundAndPlay() {
+      media.muted = false;
+      media.volume = 1;
+      seekToStart();
+      try {
+        await media.play();
+        chip.textContent = "♫ Música activa (pausar)";
+      } catch (_) {
+        chip.textContent = "♫ Toca para activar música";
+      }
+    }
+
+    function openInvitation() {
+      overlay.classList.add("is-hidden");
+      enableSoundAndPlay();
+    }
+
+    openBtn.addEventListener("click", openInvitation);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) openInvitation();
+    });
+
+    chip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!media.paused && !media.muted) {
+        media.pause();
+        chip.textContent = "♫ Activar música";
+      } else {
+        enableSoundAndPlay();
+      }
+    });
+  </script>
+</body>
+</html>
